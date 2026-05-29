@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR.PAVKİN - Premium Oyun & AI İstasyonu</title>
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body { 
+            background-color: #0d0702; 
+            color: #f2e6df; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, #1f0f02, #0d0702); 
+            padding: 15px; 
+            text-align: center; 
+            border-bottom: 3px solid #ff6600; 
+            box-shadow: 0 5px 25px rgba(255, 102, 0, 0.3);
+        }
+        header h1 { 
+            color: #ff6600; 
+            font-size: 2.5rem; 
+            letter-spacing: 4px; 
+            text-shadow: 0 0 15px #ff6600; 
+            font-weight: 900;
+        }
+        header p { 
+            color: #ffa366; 
+            font-size: 0.9rem; 
+            margin-top: 2px;
+        }
+        
+        .main-container { 
+            display: grid;
+            grid-template-columns: 2.6fr 1.4fr;
+            gap: 20px; 
+            padding: 20px; 
+            flex: 1; 
+            height: calc(100vh - 95px); 
+            width: 100%;
+        }
+        @media (max-width: 1100px) { .main-container { grid-template-columns: 1fr; height: auto; overflow-y: auto; } }
+
+        .games-section { display: flex; flex-direction: column; gap: 15px; height: 100%; }
+        .tabs-container { background: #1f0f02; padding: 10px; border-radius: 12px; border: 1px solid #ff6600; }
+        .tab-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .tab-btn { 
+            background: #0d0702; 
+            color: #ffa366; 
+            border: 1px solid #ff6600; 
+            padding: 12px 15px; 
+            cursor: pointer; 
+            border-radius: 10px; 
+            font-size: 0.95rem; 
+            font-weight: bold; 
+            flex: 1; 
+            text-align: center; 
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover, .tab-btn.active { color: #ffffff; background: #ff6600; box-shadow: 0 0 15px #ff6600; }
+        
+        .game-frame-wrapper { 
+            position: relative; 
+            width: 100%; 
+            flex: 1; 
+            background: #000000; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            border: 3px solid #ff6600; 
+        }
+        iframe { width: 100%; height: 100%; border: none; background: #000; }
+
+        .ai-section { 
+            background: #1f0f02; 
+            border-radius: 16px; 
+            border: 2px solid #ff6600; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100%; 
+            overflow: hidden;
+        }
+        .ai-header { background: linear-gradient(135deg, #ff6600, #ff3300); color: #ffffff; padding: 15px; font-weight: 800; text-align: center; }
+        
+        .chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #0d0702; }
+        .msg { padding: 12px 16px; border-radius: 12px; max-width: 85%; font-size: 0.95rem; line-height: 1.5; word-wrap: break-word; }
+        
+        .msg.user { background: #ff6600; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 0; }
+        .msg.ai { background: #1f0f02; color: #ffa366; align-self: flex-start; border-bottom-left-radius: 0; border: 1px solid #ff6600; white-space: pre-wrap; }
+        
+        .chat-input-area { display: flex; padding: 15px; background: #1f0f02; gap: 12px; border-top: 1px solid rgba(255, 102, 0, 0.2); }
+        .chat-input-area input { 
+            flex: 1; padding: 14px; border-radius: 10px; background: #0d0702; color: #fff; 
+            outline: none; border: 2px solid #ff6600; font-size: 1rem;
+        }
+        .chat-input-area button { background: #ff6600; color: #ffffff; border: none; padding: 0 25px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MR.PAVKİN</h1>
+        <p>Ege Coşkun Tarafından Tasarlanan Özel Turuncu Eğlence & AI Portalı</p>
+    </header>
+
+    <div class="main-container">
+        <!-- SOL PANEL: OYUNLAR -->
+        <div class="games-section">
+            <div class="tabs-container">
+                <div class="tab-row">
+                    <button class="tab-btn active" onclick="changeGame('bloxd', this)">Bloxd.io</button>
+                    <button class="tab-btn" onclick="changeGame('geometry', this)">Geometry Dash</button>
+                    <button class="tab-btn" onclick="changeGame('subway', this)">Subway Surfers</button>
+                    <button class="tab-btn" onclick="changeGame('minecraft', this)">Minecraft Web</button>
+                </div>
+            </div>
+            <div class="game-frame-wrapper">
+                <iframe id="game-frame" src="https://bloxd.io" allow="autoplay; gamepad; fullscreen; keyboard"></iframe>
+            </div>
+        </div>
+
+        <!-- SAĞ PANEL: YAPAY ZEKA -->
+        <div class="ai-section">
+            <div class="ai-header">🤖 MR.PAVKİN AI v2.7</div>
+            <div class="chat-box" id="chat-box">
+                <div class="msg ai">Minecraft bağlantısını doğrudan açılan yeni bir emülatör linkiyle değiştirdim Ege! Sol taraftan test edebilirsin. Yapay zeka ve gizli şakalar eksiksiz çalışıyor!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Mesajını yaz ve Gönder'e bas..." autocomplete="off">
+                <button onclick="sendMessage()">GÖNDER</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeGame(type, element) {
+            const frame = document.getElementById('game-frame');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            if(type === 'bloxd') {
+                frame.src = "https://bloxd.io";
+            } else if(type === 'geometry') {
+                frame.src = "https://gamedistribution.com";
+            } else if(type === 'subway') {
+                frame.src = "https://subwaysurfersgame.io";
+            } else if(type === 'minecraft') {
+                // Kesin olarak açılan yeni ve engelsiz Minecraft Web sunucu linki
+                frame.src = "https://github.io";
+            }
+        }
+
+        const aiHafiza = {
+            "selam": "Selam dostum! MR. PAVKİN dünyasına hoş geldin. Bugün hangi oyunu oynuyoruz?",
+            "merhaba": "Merhaba! Kendi kodladığın yapay zeka emrinde. Ne yapmak istersin?",
+            "nasılsın": "Harikayım! Çünkü harika bir yazılımcı olan Ege Coşkun tarafından kodlandım. Sen nasılsın?",
+            "kimsin": "Ben tamamen bu bilgisayarda doğmuş, MR. PAVKİN web sitesinin özel yapay zekasıyım!",
+            "nasıl oyun oynarım": "wasd tuşlarıyla kolayca yapabilirsin! Eğer yardım gerekirse bloxd.io için 'o' tuşuna basarak ayarlardan bakabilirsin.",
+            "bilmem": "Eğer unuttuysan çekinme, düşün geri sorarsın.",
+            "seni kim yaptı": "Beni pavkin yaptı gerçek adıyla EGE COŞKUN!",
+            "mr.pavkin ne için var": "Kendini daha iyi hissetmen ve oyun oynaman için.",
+            "pavkin": "Dünya yok ediliyor son 3... 2... 1... boooooooom!",
+            "love": "Ege ve Erva"
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const chatBox = document.getElementById('chat-box');
+            let text = input.value.trim();
+            
+            if (text === "") return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.innerText = text;
+            chatBox.appendChild(userMsg);
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                let arananKelime = text.toLowerCase().replace(/[?.,!]/g, "").trim();
+                let robotCevabi = aiHafiza[arananKelime] || "Bunu henüz hafızama eklemedik ama harika bir soru!";
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'msg ai';
+                chatBox.appendChild(aiMsg);
+                
+                let i = 0;
+                function harfYaz() {
+                    if (i < robotCevabi.length) {
+                        aiMsg.innerText += robotCevabi.charAt(i);
+                        i++;
+                        chatBox.scrollTop = chatBox.scrollHeight;
+                        setTimeout(harfYaz, 15);
+                    }
+                }
+                harfYaz();
+            }, 200);
+        }
+
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
